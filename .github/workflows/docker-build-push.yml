@@ -53,7 +53,7 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/nginx:latest
-         
+            ${{ secrets.DOCKERHUB_USERNAME }}/nginx:${{ steps.vars.outputs.sha_short }}         
   deploy:
     runs-on: self-hosted
     needs: build-and-push
